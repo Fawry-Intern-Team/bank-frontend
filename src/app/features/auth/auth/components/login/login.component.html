@@ -1,0 +1,79 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <div class="text-center">
+      <h2 class="mt-6 text-3xl font-extrabold text-gray-900">
+        Sign in to your account
+      </h2>
+      <p class="mt-2 text-sm text-gray-600">
+        Welcome to Bank Service
+      </p>
+    </div>
+    
+    <p-card class="w-full">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <div>
+          <label for="username" class="block text-sm font-medium text-gray-700 mb-2">
+            Username
+          </label>
+          <input
+            pInputText
+            id="username"
+            formControlName="username"
+            placeholder="Enter your username"
+            class="w-full h-8"
+            [class.p-invalid]="f['username'].invalid && f['username'].touched"
+          />
+          <small 
+            *ngIf="f['username'].invalid && f['username'].touched" 
+            class="p-error block mt-1"
+          >
+            <span *ngIf="f['username'].errors?.['required']">Username is required</span>
+            <span *ngIf="f['username'].errors?.['minlength']">Username must be at least 3 characters</span>
+          </small>
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+            Password
+          </label>
+          <p-password
+            id="password"
+            formControlName="password"
+            placeholder="Enter your password"
+            styleClass="w-full"
+            inputStyleClass="w-full"
+            [feedback]="false"
+            [toggleMask]="true"
+            [class.p-invalid]="f['password'].invalid && f['password'].touched"
+          ></p-password>
+          <small 
+            *ngIf="f['password'].invalid && f['password'].touched" 
+            class="p-error block mt-1"
+          >
+            <span *ngIf="f['password'].errors?.['required']">Password is required</span>
+            <span *ngIf="f['password'].errors?.['minlength']">Password must be at least 6 characters</span>
+          </small>
+        </div>
+
+        <div>
+          <p-button
+            type="submit"
+            label="Sign In"
+            [loading]="loading"
+            styleClass="w-full"
+            [disabled]="loginForm.invalid"
+          ></p-button>
+        </div>
+
+        <div class="text-center">
+          <p class="text-sm text-gray-600">
+            Don't have an account?
+            <a routerLink="/register" class="font-medium text-blue-600 hover:text-blue-500">
+              Sign up
+            </a>
+          </p>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</div>

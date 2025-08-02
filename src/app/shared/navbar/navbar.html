@@ -1,0 +1,22 @@
+<!-- NAVBAR CONTAINER -->
+<div class="w-full shadow-md bg-white dark:bg-gray-800 px-6 py-4 flex justify-between items-center">
+
+  <!-- LOGO -->
+  <div class="text-xl font-bold text-blue-600">Bank</div>
+
+  <!-- MENU LINKS -->
+  <div class="hidden md:flex gap-6 items-center">
+    <a routerLink="/admin/accounts" *ngIf="isAdmin()" class="text-gray-700 dark:text-white hover:text-blue-500 cursor-pointer">Admin Panel</a>
+  </div>
+
+  <!-- AUTH BUTTONS -->
+  <div class="flex items-center gap-4">
+    <button *ngIf="!isAuthenticated()" routerLink="login" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+      Login
+    </button>
+    <button *ngIf="isAuthenticated()" (click)="logout()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+      Logout
+    </button>
+  </div>
+
+</div>

@@ -1,0 +1,73 @@
+<div class="p-6 max-w-7xl mx-auto space-y-6">
+
+  <!-- Header -->
+  <h2 class="text-3xl font-extrabold text-gray-800 tracking-tight">📋 Accounts</h2>
+  <div class="p-6 mb-6 bg-white rounded-lg shadow-md border border-gray-200">
+    <h3 class="text-xl font-semibold text-gray-800 mb-4">Filter Accounts</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label for="cardName" class="block text-sm font-medium text-gray-600">Card Name</label>
+        <input type="text" id="cardName" [(ngModel)]="filters.cardName" placeholder="Enter card name"
+          class="w-full px-4 py-2 mt-1 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+      </div>
+
+      <div>
+        <label for="cardNumber" class="block text-sm font-medium text-gray-600">Card Number</label>
+        <input type="text" id="cardNumber" [(ngModel)]="filters.cardNumber" placeholder="Enter card number"
+          class="w-full px-4 py-2 mt-1 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+      </div>
+
+      <div class="flex items-end gap-2">
+        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+          (click)="applyFilters()">
+          Apply
+        </button>
+        <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition"
+          (click)="resetFilters()">
+          Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Accounts Table -->
+  <p-card class="shadow-xl rounded-2xl border border-gray-200 p-4">
+    <p-table [value]="accounts" [paginator]="true" [rows]="size" [totalRecords]="totalPages * size" [lazy]="true"
+      [loading]="loading" (onLazyLoad)="onLazyLoad($event)"
+      class="shadow-xl rounded-2xl border border-gray-200 p-datatable-sm p-datatable-gridlines p-datatable-striped">
+      <!-- Table Header -->
+      <ng-template pTemplate="header">
+        <tr class="bg-gray-100 text-gray-700 text-sm">
+          <th class="p-3">ID</th>
+          <th class="p-3">Holder</th>
+          <th class="p-3">Email</th>
+          <th class="p-3">Number</th>
+          <th class="p-3">Balance</th>
+          <th class="p-3 text-center">Actions</th>
+        </tr>
+      </ng-template>
+
+      <!-- Table Body -->
+      <ng-template pTemplate="body" let-acc>
+        <tr class="hover:bg-gray-50 transition">
+          <td class="p-3 font-medium text-gray-800">{{ acc.id }}</td>
+          <td class="p-3 text-gray-700">{{ acc.cardName }}</td>
+          <td class="p-3 text-gray-700">{{ acc.email }}</td>
+          <td class="p-3 text-gray-700 tracking-wide">{{ acc.cardNumber }}</td>
+          <td class="p-3 text-green-600 font-semibold">{{ acc.balance | currency }}</td>
+          <td class="p-3 text-center">
+            <a [routerLink]="['/admin/account-details', acc.id]">
+              <button pButton type="button" icon="pi pi-eye"
+                class="p-button-rounded p-button-sm p-button-outlined p-button-info" title="View Account"></button>
+            </a>
+            <button pButton type="button" icon="pi pi-pencil"
+              class="p-button-rounded p-button-sm p-button-outlined p-button-info ms-2" title="Edit Account"
+              [routerLink]="['/accounts/edit', acc.id]"></button>
+
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
